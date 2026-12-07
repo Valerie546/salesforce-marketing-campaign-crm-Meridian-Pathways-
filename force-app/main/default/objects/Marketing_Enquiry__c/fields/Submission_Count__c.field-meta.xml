@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Count__c</fullName>
+    <defaultValue>1</defaultValue>
+    <description>How many times the same person sent the same enquiry on the same day. Merged into this record.</description>
+    <externalId>false</externalId>
+    <label>Submission Count</label>
+    <precision>4</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Number</type>
+    <unique>false</unique>
+</CustomField>

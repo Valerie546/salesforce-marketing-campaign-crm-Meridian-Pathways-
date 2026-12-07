@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Notify</name>
+        <label>Notify</label>
+        <locationX>176</locationX>
+        <locationY>270</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <stringValue>0MLg7000001P8GLGA0</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>Recipients</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <stringValue>Enquiry failure logged</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>BodyText</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Group</name>
+        <label>Add Group</label>
+        <locationX>176</locationX>
+        <locationY>150</locationY>
+        <assignmentItems>
+            <assignToReference>Recipients</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>00Gg700001ns7fhEAA</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Notify</targetReference>
+        </connector>
+    </assignments>
+    <description>When a failure is written to Enquiry_Failure__c, sends an in-app escalation to the ENQ Escalations group. Complements the email in ENQ_Failure_Alert.</description>
+    <interviewLabel>ENQ Failure Escalation {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>ENQ Failure Escalation</label>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Add_Group</targetReference>
+        </connector>
+        <object>Enquiry_Failure__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>BodyText</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Failure {!$Record.Name} ({!$Record.Error_Category__c}) was logged. Open the Enquiry Failures tab to review it.</text>
+    </textTemplates>
+    <variables>
+        <name>Recipients</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

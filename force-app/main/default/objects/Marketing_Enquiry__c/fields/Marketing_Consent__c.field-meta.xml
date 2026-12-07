@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Marketing_Consent__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Optional opt-in to future marketing. Never pre-ticked; decides whether the person is eligible for campaigns.</description>
+    <inlineHelpText>Only true if the applicant ticked the marketing box.</inlineHelpText>
+    <label>Marketing Consent</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

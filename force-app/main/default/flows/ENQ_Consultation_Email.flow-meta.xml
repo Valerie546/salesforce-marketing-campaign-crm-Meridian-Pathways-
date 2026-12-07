@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Send_Confirmation</name>
+        <label>Send Confirmation</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Log_Failure</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Email__c</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>MailSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>MailBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>CurrentUser</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <description>Emails the client a confirmation when an enquiry moves to Consultation Booked. Fault path logs to Enquiry_Failure__c.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>WhenText</name>
+        <dataType>String</dataType>
+        <expression>TEXT(DATEVALUE({!$Record.Consultation_Date__c})) &amp; &quot; at &quot; &amp; LPAD(TEXT(HOUR(TIMEVALUE({!$Record.Consultation_Date__c}))), 2, &quot;0&quot;) &amp; &quot;:&quot; &amp; LPAD(TEXT(MINUTE(TIMEVALUE({!$Record.Consultation_Date__c}))), 2, &quot;0&quot;) &amp; &quot; UTC&quot;</expression>
+    </formulas>
+    <label>ENQ Consultation Confirmation Email</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Log_Failure</name>
+        <label>Log Failure</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Error_Category__c</field>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Internal_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Enquiry_Failure__c</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Send_Confirmation</targetReference>
+        </connector>
+        <doesRequireRecordChangedToMeetCriteria>true</doesRequireRecordChangedToMeetCriteria>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Status__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Consultation Booked</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Email__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Consultation_Date__c</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Marketing_Enquiry__c</object>
+        <recordTriggerType>Update</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>MailBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear {!$Record.First_Name__c},
+
+Thank you for your enquiry about {!$Record.Immigration_Service__c} to {!$Record.Destination_Country__c}. Your consultation is booked for {!WhenText}.
+
+Please have your passport, any previous visa documents and your questions ready. If this time no longer suits you, reply to this email and we will arrange another.
+
+Your reference is {!$Record.Name}.
+
+Kind regards,
+Meridian Pathways (fictional demo organisation)</text>
+    </textTemplates>
+    <textTemplates>
+        <name>MailSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Your Meridian Pathways consultation is booked ({!$Record.Name})</text>
+    </textTemplates>
+</Flow>

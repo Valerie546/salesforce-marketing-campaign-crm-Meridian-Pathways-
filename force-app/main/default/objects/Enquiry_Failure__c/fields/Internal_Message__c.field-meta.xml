@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Internal_Message__c</fullName>
+    <description>Technical error text for administrators. Never shown to visitors.</description>
+    <inlineHelpText>Admin-only diagnostic detail.</inlineHelpText>
+    <label>Internal Message</label>
+    <length>4000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

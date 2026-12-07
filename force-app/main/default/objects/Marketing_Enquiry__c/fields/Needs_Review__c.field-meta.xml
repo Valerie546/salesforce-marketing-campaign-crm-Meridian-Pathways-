@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Needs_Review__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Set when a person must look at the enquiry, for example multiple Contact matches or an unmapped routing combination.</description>
+    <inlineHelpText>Check the match or routing before contacting the applicant.</inlineHelpText>
+    <label>Needs Review</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

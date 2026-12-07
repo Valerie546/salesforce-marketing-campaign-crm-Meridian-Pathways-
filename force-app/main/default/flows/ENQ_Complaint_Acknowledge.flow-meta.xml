@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionCalls>
+        <name>Notify_Queue</name>
+        <label>Notify Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>customNotificationAction</actionName>
+        <actionType>customNotificationAction</actionType>
+        <connector>
+            <targetReference>Has_Email</targetReference>
+        </connector>
+        <faultConnector>
+            <targetReference>Log_Failure</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>customNotifTypeId</name>
+            <value>
+                <stringValue>0MLg7000001P9xBGAS</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>recipientIds</name>
+            <value>
+                <elementReference>Recipients</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>title</name>
+            <value>
+                <stringValue>New complaint to handle</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>body</name>
+            <value>
+                <elementReference>NotifyBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>targetId</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>customNotificationAction</nameSegment>
+    </actionCalls>
+    <actionCalls>
+        <name>Send_Ack</name>
+        <label>Send Acknowledgement</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <faultConnector>
+            <targetReference>Log_Email_Failure</targetReference>
+        </faultConnector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>ClientEmail</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <elementReference>AckSubject</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <elementReference>AckBody</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>senderType</name>
+            <value>
+                <stringValue>CurrentUser</stringValue>
+            </value>
+        </inputParameters>
+        <nameSegment>emailSimple</nameSegment>
+    </actionCalls>
+    <apiVersion>62.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <assignments>
+        <name>Add_Queue</name>
+        <label>Add Queue</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>Recipients</assignToReference>
+            <operator>Add</operator>
+            <value>
+                <stringValue>00Gg700001o2CRBEA2</stringValue>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Notify_Queue</targetReference>
+        </connector>
+    </assignments>
+    <decisions>
+        <name>Has_Email</name>
+        <label>Has Email</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnectorLabel>No email address</defaultConnectorLabel>
+        <rules>
+            <name>Email_Present</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ClientEmail</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Send_Ack</targetReference>
+            </connector>
+            <label>Email Present</label>
+        </rules>
+    </decisions>
+    <description>After a complaint is logged: bell notification to the ENQ Complaints queue, then an acknowledgement email to the client (address from the Contact or the web email). Skips the email when the hidden spam-trap field (Web Company) is filled. Faults go to Enquiry Failures.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>ClientEmail</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.SuppliedCompany})), &quot;&quot;, IF(NOT(ISBLANK({!$Record.SuppliedEmail})), {!$Record.SuppliedEmail}, {!$Record.Contact.Email}))</expression>
+    </formulas>
+    <formulas>
+        <name>ClientName</name>
+        <dataType>String</dataType>
+        <expression>IF(NOT(ISBLANK({!$Record.Contact.FirstName})), {!$Record.Contact.FirstName}, IF(NOT(ISBLANK({!$Record.SuppliedName})), {!$Record.SuppliedName}, &quot;there&quot;))</expression>
+    </formulas>
+    <label>ENQ Complaint Acknowledge</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordCreates>
+        <name>Log_Email_Failure</name>
+        <label>Log Email Failure</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Error_Category__c</field>
+            <value>
+                <stringValue>Email</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Internal_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Enquiry_Failure__c</object>
+    </recordCreates>
+    <recordCreates>
+        <name>Log_Failure</name>
+        <label>Log Failure</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Has_Email</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>Error_Category__c</field>
+            <value>
+                <stringValue>Unexpected</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Internal_Message__c</field>
+            <value>
+                <elementReference>$Flow.FaultMessage</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Enquiry_Failure__c</object>
+    </recordCreates>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Add_Queue</targetReference>
+        </connector>
+        <object>Case</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <textTemplates>
+        <name>AckBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Dear {!ClientName},
+
+Thank you for telling us about your concern. We take complaints seriously. Your reference is {!$Record.CaseNumber}.
+
+A member of our team will contact you by {!$Record.Response_Due__c} to discuss it and explain what happens next.
+
+Kind regards,
+Meridian Pathways (fictional demo organisation)</text>
+    </textTemplates>
+    <textTemplates>
+        <name>AckSubject</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>We have received your complaint ({!$Record.CaseNumber})</text>
+    </textTemplates>
+    <textTemplates>
+        <name>NotifyBody</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Complaint {!$Record.CaseNumber}: {!$Record.Subject}. First response due {!$Record.Response_Due__c}.</text>
+    </textTemplates>
+    <variables>
+        <name>Recipients</name>
+        <dataType>String</dataType>
+        <isCollection>true</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Queue xmlns="http://soap.sforce.com/2006/04/metadata">
+    <doesIncludeBosses>true</doesIncludeBosses>
+    <doesSendEmailToMembers>true</doesSendEmailToMembers>
+    <email>desk@example.com</email>
+    <name>ENQ Americas</name>
+    <queueMembers>
+        <users>
+            <user>demo.user@example.com</user>
+        </users>
+    </queueMembers>
+    <queueSobject>
+        <sobjectType>Marketing_Enquiry__c</sobjectType>
+    </queueSobject>
+</Queue>

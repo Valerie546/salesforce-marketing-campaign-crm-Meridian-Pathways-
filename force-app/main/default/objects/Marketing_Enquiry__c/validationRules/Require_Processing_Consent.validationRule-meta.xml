@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Require_Processing_Consent</fullName>
+    <active>true</active>
+    <description>Blocks any enquiry saved without consent to be contacted about it.</description>
+    <errorConditionFormula>NOT(Processing_Consent__c)</errorConditionFormula>
+    <errorDisplayField>Processing_Consent__c</errorDisplayField>
+    <errorMessage>Consent to be contacted about this enquiry is required.</errorMessage>
+</ValidationRule>

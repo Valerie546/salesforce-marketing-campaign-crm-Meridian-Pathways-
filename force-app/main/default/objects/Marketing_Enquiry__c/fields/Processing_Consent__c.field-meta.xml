@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Processing_Consent__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Applicant agreed to be contacted about this enquiry. Separate from marketing consent and required for any submission.</description>
+    <inlineHelpText>Must be ticked for the enquiry to be accepted.</inlineHelpText>
+    <label>Processing Consent</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

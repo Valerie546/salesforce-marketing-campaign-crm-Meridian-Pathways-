@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Replay_Payload__c</fullName>
+    <description>Submitted values needed to replay a failed submission. Admin-only and purged after the retention window.</description>
+    <inlineHelpText>Contains personal data. Handle accordingly.</inlineHelpText>
+    <label>Replay Payload</label>
+    <length>32000</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>

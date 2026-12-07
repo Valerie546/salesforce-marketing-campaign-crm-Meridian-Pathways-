@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Immigration_Service__c</fullName>
+    <description>Service the applicant is asking about. Drives routing, acknowledgement wording and the service report.</description>
+    <inlineHelpText>The visa or immigration service of interest.</inlineHelpText>
+    <label>Immigration Service</label>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Skilled Worker Visa</fullName>
+                <default>false</default>
+                <label>Skilled Worker Visa</label>
+            </value>
+            <value>
+                <fullName>Student Visa</fullName>
+                <default>false</default>
+                <label>Student Visa</label>
+            </value>
+            <value>
+                <fullName>Family Sponsorship</fullName>
+                <default>false</default>
+                <label>Family Sponsorship</label>
+            </value>
+            <value>
+                <fullName>Business and Investor Visa</fullName>
+                <default>false</default>
+                <label>Business and Investor Visa</label>
+            </value>
+            <value>
+                <fullName>Visitor Visa</fullName>
+                <default>false</default>
+                <label>Visitor Visa</label>
+            </value>
+            <value>
+                <fullName>Permanent Residency</fullName>
+                <default>false</default>
+                <label>Permanent Residency</label>
+            </value>
+            <value>
+                <fullName>Citizenship Application</fullName>
+                <default>false</default>
+                <label>Citizenship Application</label>
+            </value>
+            <value>
+                <fullName>Not Sure</fullName>
+                <default>false</default>
+                <label>Not Sure</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

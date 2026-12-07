@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Submission_Token__c</fullName>
+    <description>Token of the failed attempt, linking a retry to the original submission.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Copied from the submission attempt.</inlineHelpText>
+    <label>Submission Token</label>
+    <length>64</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

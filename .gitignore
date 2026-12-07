@@ -1,0 +1,6 @@
+.DS_Store
+*.log
+.sfdx/
+.sf/
+node_modules/
+.env
